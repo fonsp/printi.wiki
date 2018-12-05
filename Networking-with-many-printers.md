@@ -11,7 +11,7 @@ On the other hand, web connected devices receive data all the time, send to them
 ## printi
 In the case of printi, this means that the central server cannot send anything to a printer, _unless the printer recently requested it_. So one way to make this work is to have every printer ask the central server for updates ("has anything been sent yet?") every _x_ seconds. However,
 
-- if the time interval _x_ is too large, it might take too very long before an image is printer (in the worst case, slightly longer than _x_ seconds); 😴
+- if the time interval _x_ is too large, it might take too very long before an image is printed (in the worst case, slightly longer than _x_ seconds); 😴
 - if the time interval _x_ is too small, the central server would get overloaded with requests, since every _printi mini_ is constantly sending requests at a high rate. 😓
 
 ## Solution
@@ -19,7 +19,7 @@ The way I solved this problem is to have the printer ask the server for updates 
 
 Since the printer requested the image data recently, it gets routed to the printer, and the image is printed. 
 
-Below is an implementation of this concept using Nancy. To run this yourself, get a sample project and replace your main module with the following:
+Below is an implementation of this concept using Nancy. To run this yourself, get a sample project and replace the main module with the following:
 
 ```cs
 public class Module : Nancy.NancyModule
