@@ -15,7 +15,7 @@ In the case of printi, this means that the central server cannot send anything t
 - if the time interval _x_ is too small, the central server would get overloaded with requests, since every _printi mini_ is constantly sending requests at a high rate. 😓
 
 ## Solution
-The way I solved this problem is to have the printer ask the server for updates at a low rate, about once every 60 seconds. However, if no image was uploaded, the server **doesn't respond**, and pretends to be thinking really hard. In reality, it's just sleeping for 60 seconds, waiting for anything to be uploaded during that time period from someone using the website. If something get uploaded and processed, it wakes up immediately and responds with the processed image! 
+The way I solved this problem is to have the printer ask the server for updates at a low rate, about once every 60 seconds. However, if no image was uploaded, the server **doesn't respond**, and pretends to be thinking really hard. In reality, it's just sleeping for 60 seconds, waiting for anything to be uploaded during that time period from someone using the website. If something gets uploaded and processed, it wakes up immediately and responds with the processed image! 
 
 Since the printer requested the image data recently, it gets routed to the printer, and the image is printed. 
 
