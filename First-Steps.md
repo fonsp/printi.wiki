@@ -8,12 +8,14 @@ To my surprise, the printer had plug-and-play support on Windows and Linux (CUPS
 ### Web server
 I used the Nancy project to write a basic web server with C# (Mono Framework), running on a Raspberry Pi, connected to the printer. ([Module.cs](https://github.com/fons-/printi/blob/bb235a0150695ec2d0aac618ba818755dccd7cc5/PoloreceiptServer/Module.cs), [index.html](https://github.com/fons-/printi/blob/bb235a0150695ec2d0aac618ba818755dccd7cc5/PoloreceiptServer/index.html))
 
-It had a single html file containing a file upload form. When an image was picked, it would show the image on a white background (symbolising the thermal paper), turn B/W when uploaded, start shaking when processing, and scroll out of the screen when printed (at the same speed as the paper feed). 
-The server saved every uploaded file to a print directory, and called the `lp` command to send the file to CUPS for printing.
 
 <img src="https://i.imgur.com/fEe6o7N.gif" alt="demonstration screen capture" height="300">
 
 ![demonstration video](https://i.imgur.com/QBQQcdW.gif)
+
+It had a single html file containing a file upload form. When an image was picked, it would show the image on a white background (symbolising the thermal paper), turn B/W when uploaded, start shaking when processing, and scroll out of the screen when printed (at the same speed as the paper feed). 
+
+The server saved every uploaded file to a print directory, and called the `lp` command to send the file to CUPS for printing.
 
 It worked!
 
