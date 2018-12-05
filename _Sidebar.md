@@ -6,5 +6,5 @@
   * Hosting a configuration server
 * __Build your own!__
   * [Hardware](https://github.com/fons-/printi/wiki/Hardware)
-  * Installing the client
+  * [Installing the client](https://github.com/fons-/printi/wiki/Installing-the-client)
   * Putting it all together
