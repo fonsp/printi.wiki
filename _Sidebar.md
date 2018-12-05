@@ -5,6 +5,6 @@
   * [Netorking with many printers](https://github.com/fons-/printi/wiki/Networking-with-many-printers)
   * Hosting a configuration server
 * __Build your own!__
-  * Hardware
+  * [Hardware](https://github.com/fons-/printi/wiki/Hardware)
   * Installing the client
   * Putting it all together
