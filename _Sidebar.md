@@ -8,3 +8,5 @@
   * [Hardware](https://github.com/fons-/printi/wiki/Hardware)
   * [Installing the client](https://github.com/fons-/printi/wiki/Installing-the-client)
   * Putting it all together
+* __Extras__
+  * [Running your own web server](https://github.com/fons-/printi/wiki/Running-the-printi.me-server)
