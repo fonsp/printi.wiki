@@ -9,24 +9,48 @@ wifisetup add -ssid "your ssid" -encr psk2 -password "your password"
 # when running an automated setup:
 sleep 30
 ```
-
+Update the Onion Omega device firmware:
+```
+oupgrade
+```
 Change the root password using `passwd`.
 
+Download dependencies:
 ```
 opkg update
 opkg install git git-http ca-bundle python3 python3-pip
 
 pip3 install requests
 ```
+_You might need to retry these commands when the internet connection is poor._
 
-To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forward` section from `/etc/config/firewall` using `vim`. Restart the firewall with:
+Download the client:
+```
+cd ~
+git clone --depth=1 https://github.com/fons-/printi
+mkdir /etc/printi
+cp printi/client/PrintiConfigServer/PrintiConfigServer/config.ini /etc/printi/config.ini
+```
+A Python script is included that generates a cute name based on the MAC address:
+```
+PRINTINAME=$(python3 printi/client/namegenerator.py)
+echo "generated name: $PRINTINAME"
+```
+If you wish, you can change the initial printi name by editing `/etc/printi/config.ini`. You can also do this later using the web interface.
+
+---
+
+To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using:
+```
+vim /etc/config/firewall
+```
+Restart the firewall with:
 ```
 /etc/init.d/firewall restart
 ```
-
-Change the SSID of the AP with
+Change the SSID of the AP with:
 ```
-uci set wireless.ap.ssid=printi-XXXXXXX
+uci set wireless.ap.ssid=printi-"$PRINTINAME"
 uci commit wireless
 /etc/init.d/network restart
 ```
@@ -36,15 +60,6 @@ Remove the built-in `uhttpd` web server that normally serves the Onion Console a
 rm /etc/init.d/uhttpd
 reboot
 ```
-
-Download the client:
-```
-cd ~
-git clone --depth=1 https://github.com/fons-/printi
-mkdir /etc/printi
-cp printi/client/PrintiConfigServer/PrintiConfigServer/config.ini /etc/printi/config.ini
-```
-If you wish, you can change the printer name be editing `/etc/printi/config.ini`. You can also do this later using the web interface.
 
 Using `df` should now show that the 32MB disk is 83% occupied. (We might be able to improve on this by installing `requests` from source, without pip.) 
 
