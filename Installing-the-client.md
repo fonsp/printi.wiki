@@ -20,7 +20,7 @@ Download dependencies:
 opkg update
 opkg install git git-http ca-bundle python3 python3-pip
 
-pip3 install requests
+python3 -m pip install requests
 ```
 _You might need to retry these commands when the internet connection is poor._
 
