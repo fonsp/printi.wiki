@@ -55,13 +55,13 @@ uci commit wireless
 /etc/init.d/network restart
 ```
 
-Remove the built-in `uhttpd` web server that normally serves the Onion Console and web interface.
+Remove the built-in `uhttpd` web server that normally serves the Onion Console and web interface:
 ```
 rm /etc/init.d/uhttpd
 reboot
 ```
 
-Using `df` should now show that the 32MB disk is 83% occupied. (We might be able to improve on this by installing `requests` from source, without pip.) 
+Using `df` should now show that the 32MB disk is somewhere between 80% and 85% occupied. (We might be able to improve on this by installing `requests` from source, without pip.) 
 
 Configure your Omega to run the client at boot:
 
