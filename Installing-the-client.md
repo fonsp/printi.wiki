@@ -26,7 +26,7 @@ _You might need to retry these commands when the internet connection is poor._
 
 Download the client:
 ```
-cd ~
+cd /root
 git clone --depth=1 https://github.com/fonsp/printi
 mkdir /etc/printi
 cp printi/client/PrintiConfigServer/PrintiConfigServer/config.ini /etc/printi/config.ini
