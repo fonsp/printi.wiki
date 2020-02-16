@@ -8,7 +8,7 @@
 * __Background stories__
   * [First Steps](https://github.com/fons-/printi/wiki/First-Steps)
   * Second printi
-    * Reverse engineering a printer driver
+    * [Reverse engineering a printer driver](https://github.com/fonsp/printi/wiki/Printer-driver)
     * [Netorking with many printers](https://github.com/fons-/printi/wiki/Networking-with-many-printers)
     * Hosting a configuration server
 * __Extras__
