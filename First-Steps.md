@@ -23,8 +23,8 @@ With the help of my brother, I picked the name _printi_, and connected my RasPi 
 
 During my next house party, the printi turned out to be a big hit! People loved to take pictures at the party and print them, or to print pictures of pets and friends to hang at home. 🐶
 
-<img src="https://i.imgur.com/U9icPAN.jpg" alt="printi party" height="300">
-<img src="https://i.imgur.com/QCkikJU.jpg" alt="printi party" height="300">
+<img src="https://i.imgur.com/U9icPAN.jpg" alt="printi party" height="400">
+<img src="https://i.imgur.com/QCkikJU.jpg" alt="printi party" height="400">
 
 
 
