@@ -6,7 +6,7 @@ _tiny computer has tiny brain_
 
 From the start, I had decided that I want to use a high-level programming language where HTTP requests are easy - _Python 3 with the [requests](https://requests.readthedocs.io/en/master/) package_ (C# is not directly supported on the Omega). I also wanted to be able to remotely update the firmware. Since Python runs directly on source files (without compilation), this is done using _git_!
 
-Installing Linux, Python 3 (with pip), requests and git left the disk 80% occupied. And we haven't installed the printer driver yet! 🙊 The default printer driver for Linux, CUPS, is 10MB in size, and too slow! This seemed like a good excuse to **write my own printer driver**. _(This might not have been the most sensible solution, but it was fun!)_
+Installing Linux, Python 3 (with pip), requests and git left the disk 80% occupied. And we haven't installed the printer driver yet! 🙊 The default printer driver for Linux, CUPS, is 10MB in size, and too slow - this seemed like a good excuse to **write my own printer driver**. _(This might not have been the most sensible solution, but it was fun!)_
 
 ## Step 1: How does printing work with CUPS?
 
@@ -16,14 +16,14 @@ When calling the print command in Linux (`lp`), CUPS figures out which chain of 
 [Job 3865] imagetoraster (image/png to application/vnd.cups-raster, cost 100)
 [Job 3865] rastertozj (application/vnd.cups-raster to printer/MYRECEIPTPRINTER, cost 0)
 ```
-i.e. it will convert the `PNG` file to an intermediate `raster` file (specific to CUPS), and then to a format specific to our printer, `zj`, which is streamed over USB to the device. This first conversion includes dithering!
+i.e. it will convert the `PNG` file to an intermediate `raster` file (specific to CUPS), and then to a format specific to our printer, `zj`, which is streamed over USB to the device.
 
 Both of these _filters_ are C programs, and their source code is public: [`imagetoraster.c`](https://github.com/OpenPrinting/cups-filters/blob/master/filter/imagetoraster.c), [`rastertozj.c`](https://github.com/klirichek/zj-58/blob/master/rastertozj.c).
 
-Unfortunately, they both use the CUPS headers, so we can't just use the two filters without installing CUPS. After [some experiments](https://github.com/fonsp/printi/blob/master/rasterprinter/rasterprinter.c) with stripping down the C program, I decided to change the approach completely: we recreate the `PNG` -> `zj` conversion in C#, and run it **on the printi server**. The resulting binary file (with printer commands) just needs to be fetched by the printi mini, and sent to the printer over USB.
+Unfortunately, they both use the CUPS headers, so we can't just use the two filters without installing CUPS. After [some experiments](https://github.com/fonsp/printi/blob/master/rasterprinter/rasterprinter.c) with stripping down the C program, I decided to change the approach completely: we recreate the `PNG` -> `zj` conversion in C#, and run it **on the printi server**. The resulting binary `zj` file (i.e. the set of printer commands) just needs to be [fetched by the Omega](https://github.com/fonsp/printi/wiki/Networking-with-many-printers), and sent to the printer over USB.
 
 ## Step 2: Recreating the driver
-We want to create a single program that does the same as the combination of `imagetoraster.c` and `rastertozj.c`. Both are hard to read programs with lots of references to external code. 😔 
+We want to create a single program that does the same as the combination of `imagetoraster.c` and `rastertozj.c`. It's not just a matter of translating C to Python: both are hard to read, complicated programs with lots of references to external code. 😔 Instead, we focus on the _output_ of these filters, and write our own program that produces the same output. This is called _reverse engineering_.
 
 I first wrote this in Python (for quick experimenting), and later in C# (to run on the server).
 
@@ -58,7 +58,7 @@ In these receipts, you can see:
 
 ## Step 3: Rewriting in C#
 
-Once the Python script was done, it was easy to write a C# version. I decided to write the dithering code myself, which turned out to be very fun! Besides the standard Bayes ditherer, I also wrote a Burkes ditherer, which made the pictures very pretty! 🖼
+Once the Python script is done, it is easy to write a C# version. I decided to also write the dithering code myself, which turned out to be very fun! Besides the standard Bayes ditherer, I also wrote a Burkes ditherer, which made the pictures very pretty! 🖼
 
 _See [`Rasterizer`](https://github.com/fonsp/printi/tree/master/Rasterizer)_
 
