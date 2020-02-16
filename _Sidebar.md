@@ -5,9 +5,11 @@
   * [easy: **solderless**](https://github.com/fonsp/printi/wiki/Solderless-printi-mini)
   * pro: **integrated computer**
   * [Installing the client](https://github.com/fons-/printi/wiki/Installing-the-client)
-* __Fun stuff__
+* __Background stories__
   * [First Steps](https://github.com/fons-/printi/wiki/First-Steps)
-  * [Netorking with many printers](https://github.com/fons-/printi/wiki/Networking-with-many-printers)
-  * Hosting a configuration server
+  * Second printi
+    * Reverse engineering a printer driver
+    * [Netorking with many printers](https://github.com/fons-/printi/wiki/Networking-with-many-printers)
+    * Hosting a configuration server
 * __Extras__
   * [Running your own web server](https://github.com/fons-/printi/wiki/Running-the-printi.me-server)
