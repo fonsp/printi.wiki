@@ -4,7 +4,7 @@ The _Onion Omega 2+_ has a tiny amount of storage: **32MB**! How can we fit our 
 
 _tiny computer has tiny brain_
 
-From the start, I had decided that I want to use a high-level programming language where HTTP requests are easy - _Python 3 with the [requests](https://requests.readthedocs.io/en/master/) package_ (C# is not directly supported on the Omega). I also wanted to be able to remotely update the firmware. Since Python runs directly on source files (without compilation), this is done using _git_!
+From the start, I had decided that I want to use a high-level programming language where HTTP requests are easy - _Python 3 with the [requests](https://requests.readthedocs.io/en/master/) package_ (C# is not directly supported on the Omega). I also wanted to be able to remotely update the firmware. Since Python runs directly on source files (without compilation), this is [done using _git_](https://github.com/fonsp/printi/blob/master/client/updateandrun.sh)!
 
 Installing Linux, Python 3 (with pip), requests and git left the disk 80% occupied. And we haven't installed the printer driver yet! 🙊 The default printer driver for Linux, CUPS, is 10MB in size, and too slow - this seemed like a good excuse to **write my own printer driver**. _(This might not have been the most sensible solution, but it was fun!)_
 
