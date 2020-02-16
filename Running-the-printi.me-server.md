@@ -1,6 +1,6 @@
 The central server (both web and API), is written in C# for Mono. The server is currently running on `Raspbian 4.9.41-v7+`, with `mono 5.14.0.177`.
 
-_While anyone can run the server, it should not be necessary of general use. (Since I will be running the server at `printi.me`)_
+_While anyone can run the server, it **should not be necessary for general use**. (Since I will be running the server at `printi.me`) If you are interested in having your own printi mini, follow [these instructions](https://github.com/fonsp/printi/wiki/Solderless-printi-mini) to make one, and use the public printi.me API!_
 
 
 ## Install required software
