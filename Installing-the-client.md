@@ -36,7 +36,13 @@ A Python script is included that generates a cute name based on the MAC address:
 PRINTINAME=$(python3 printi/client/namegenerator.py)
 echo "generated name: $PRINTINAME"
 ```
-If you wish, you can change the initial printi name by editing `/etc/printi/config.ini`. You can also do this later using the web interface.
+
+Set the initial printi name:
+```
+sed -i "s/fonzy/$PRINTINAME/g" /etc/printi/config.ini
+```
+
+(You can change it later using the web interface.)
 
 ---
 
