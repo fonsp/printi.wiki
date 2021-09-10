@@ -40,7 +40,7 @@ If you wish, you can change the initial printi name by editing `/etc/printi/conf
 
 ---
 
-To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using:
+To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using `vim` ([How to use vim](https://youtu.be/r6euRUb18ks?t=3)):
 ```
 vim /etc/config/firewall
 ```
