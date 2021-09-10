@@ -1,5 +1,5 @@
 This guide covers the installation of the printi client on your Onion Omega2+.
-First, follow the [guide on setting up your Omega from the Onion website](https://docs.onion.io/omega2-docs/first-time-setup.html). I assume that you can access you Omega via the command line (either via SSH or over serial).
+First, follow the [guide on setting up your Omega from the Onion website](https://docs.onion.io/omega2-docs/first-time-setup.html). I assume that you can access you Omega via the command line (either via SSH or over serial). _Something to note about a serial terminal connection is: you sometimes need to press the RETURN key to see the terminal prompt._
 
 _Anything inside a code block is are commands that you need to run on your Omega._
 
