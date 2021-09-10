@@ -5,7 +5,7 @@ _Anything inside a code block is are commands that you need to run on your Omega
 
 In case the Onion is not yet connected to your Wi-Fi network:
 ```shell
-wifisetup add -ssid "your ssid" -encr psk2 -password "your password"
+wifisetup add -ssid "your network name" -encr psk2 -password "your password"
 # when running an automated setup:
 sleep 30
 ```
