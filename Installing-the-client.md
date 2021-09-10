@@ -96,7 +96,18 @@ sh /root/printi/client/updateandrun.sh
 You can also use this script:
 
 ```
-sed -i "s/exit 0/sleep 1\nsh /root/printi/client/updateandrun.sh\n\nexit 0/g" /etc/rc.local
+python3 - <<EOF
+import re
+
+with open('/etc/rc.local', 'r') as file :
+  filedata = file.read()
+
+filedata = re.sub(r'exit 0', 'sleep 1\nsh /root/printi/client/updateandrun.sh\n\nexit 0', filedata, flags=re.M)
+
+with open('/etc/rc.local', 'w') as file:
+  file.write(filedata)
+
+EOF
 ```
 
 The printi client should now be set up!
