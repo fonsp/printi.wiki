@@ -46,10 +46,23 @@ sed -i "s/fonzy/$PRINTINAME/g" /etc/printi/config.ini
 
 ---
 
-To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using `vim` ([How to use vim](https://youtu.be/r6euRUb18ks?t=3)):
+To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using this script:
 ```
-vim /etc/config/firewall
+python3 - <<EOF
+import re
+
+with open('/etc/config/firewall', 'r') as file :
+  filedata = file.read()
+
+filedata = re.sub(r'config forwarding\n(.+\n)+', '', filedata, flags=re.M)
+
+with open('/etc/config/firewall', 'w') as file:
+  file.write(filedata)
+
+EOF
 ```
+(You can also inspect and remove it manually using `vim /etc/config/firewall`. ([How to use vim](https://youtu.be/r6euRUb18ks?t=3))
+
 Restart the firewall with:
 ```
 /etc/init.d/firewall restart
