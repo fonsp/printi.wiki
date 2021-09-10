@@ -93,6 +93,12 @@ sleep 1
 sh /root/printi/client/updateandrun.sh
 ```
 
+You can also use this script:
+
+```
+sed -i "s/exit 0/sleep 1\nsh /root/printi/client/updateandrun.sh\n\nexit 0/g" /etc/rc.local
+```
+
 The printi client should now be set up!
 ```
 reboot
