@@ -10,13 +10,13 @@ wifisetup add -ssid "your network name" -encr psk2 -password "your password"
 sleep 30
 ```
 Update the Onion Omega device firmware:
-```
+```shell
 oupgrade
 ```
 Change the root password using `passwd`.
 
 Download dependencies:
-```
+```shell
 opkg update
 opkg install git git-http ca-bundle python3 python3-pip
 
@@ -32,13 +32,13 @@ mkdir /etc/printi
 cp printi/client/PrintiConfigServer/PrintiConfigServer/config.ini /etc/printi/config.ini
 ```
 A Python script is included that generates a cute name based on the MAC address:
-```
+```shell
 PRINTINAME=$(python3 printi/client/namegenerator.py)
 echo "generated name: $PRINTINAME"
 ```
 
 Set the initial printi name:
-```
+```shell
 sed -i "s/fonzy/$PRINTINAME/g" /etc/printi/config.ini
 ```
 
@@ -47,7 +47,7 @@ sed -i "s/fonzy/$PRINTINAME/g" /etc/printi/config.ini
 ---
 
 To disable forwarding internet over the AP (which has the easy to guess password `12345678`), remove the entire `forwarding` section from `/etc/config/firewall` using this script:
-```
+```shell
 python3 - <<EOF
 import re
 
@@ -64,7 +64,7 @@ EOF
 (You can also inspect and remove it manually using `vim /etc/config/firewall`. ([How to use vim](https://youtu.be/r6euRUb18ks?t=3))
 
 Restart the firewall with:
-```
+```shell
 /etc/init.d/firewall restart
 ```
 Change the SSID of the AP with:
@@ -75,7 +75,7 @@ uci commit wireless
 ```
 
 Remove the built-in `uhttpd` web server that normally serves the Onion Console and web interface:
-```
+```shell
 rm /etc/init.d/uhttpd
 ```
 
@@ -83,7 +83,7 @@ Using `df` should now show that the 32MB disk is somewhere between 80% and 85% o
 
 Configure your Omega to run the client at boot:
 
-```
+```shell
 vim /etc/rc.local
 ```
 Add the following lines before `exit 0`:
@@ -95,7 +95,7 @@ sh /root/printi/client/updateandrun.sh
 
 You can also use this script:
 
-```
+```shell
 python3 - <<EOF
 import re
 
@@ -111,6 +111,6 @@ EOF
 ```
 
 The printi client should now be set up!
-```
+```shell
 reboot
 ```
