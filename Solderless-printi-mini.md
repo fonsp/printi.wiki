@@ -25,8 +25,8 @@ _Prices are estimated (2019), and do not include shipping._
 For one printi mini:
 - HOIN HOP 58 thermal receipt printer (with included USB cable and power cable) - 💰 €30
 - Onion Omega 2+ - 💰 €15
-- Onion Omega Expansion Dock or Mini Dock - 💰 €15
-- USB 2A charger - 💰 €5
+- Onion Omega Expansion Dock (or Mini Dock, but you might also want the expansion dock for the setup process) - 💰 €15
+- USB charger (min. 1000mA) - 💰 €5
 
 Tools needed:
 - A stable WiFi network with regular/no security. WiFi networks with a username/password-based login (like _eduroam_) or a login screen (like some cafes) will probably not work.
