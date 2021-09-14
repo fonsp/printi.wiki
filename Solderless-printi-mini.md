@@ -1,6 +1,6 @@
 # Make your own: solderless printi mini _(relatively easy)_
 
-_Using these instructions you will be able to build your own printi mini, without soldering and without deassembling the receipt printer!_
+_Using these instructions you will be able to build your own **printi mini**, without soldering and without disassembling the receipt printer!_
 
 Advantages:
 - No tricky soldering required
@@ -34,7 +34,7 @@ Tools needed:
 
 ## Step 2: software
 
-Using the dock, [connect to the Onion Omega 2+ using the Serial port](https://docs.onion.io/omega2-docs/connecting-to-the-omega-terminal.html#connecting-to-the-omega-terminal-serial) and [set up](https://docs.onion.io/omega2-docs/first-time-setup-command-line.html) the Omega. Do not use an SSH connection or the web interface to access the Omega. Make sure that the Omega is connected to the internet.
+Using the dock, [connect to the Onion Omega 2+ using the Serial port](https://docs.onion.io/omega2-docs/connecting-to-the-omega-terminal.html#connecting-to-the-omega-terminal-serial) and [set up](https://docs.onion.io/omega2-docs/first-time-setup-command-line.html) the Omega. (Note: The [mini dock](https://onion.io/store/mini-dock/) does not have a USB-serial chip built-in, so you will have to use an SSH connection or the web interface to access the Omega. My setup guide is not designed for this, but you can make it work if you are motivated.) Make sure that the Omega is connected to the internet.
 
 Now follow the [software instructions](https://github.com/fons-/printi/wiki/Installing-the-client) to install the printi mini client on your Omega. Once you are finished, unpower the dock.
 
