@@ -3,6 +3,8 @@ First, follow the [guide on setting up your Omega from the Onion website](https:
 
 _Anything inside a code block is are commands that you need to run on your Omega._
 
+> **When you connect your omega to power for the first time, it will run its initial OS setup, which takes 2-5 minutes. Wait for the LED to stop blinking before running the commands below.**
+
 In case the Onion is not yet connected to your Wi-Fi network:
 ```shell
 wifisetup add -ssid "your network name" -encr psk2 -password "your password"
