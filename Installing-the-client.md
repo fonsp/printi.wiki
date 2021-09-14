@@ -63,7 +63,7 @@ with open('/etc/config/firewall', 'w') as file:
 
 EOF
 ```
-(You can also inspect and remove it manually using `vim /etc/config/firewall`. ([How to use vim](https://youtu.be/r6euRUb18ks?t=3))
+(You can also inspect and remove it manually using `vim /etc/config/firewall`. ([How to use vim](https://youtu.be/r6euRUb18ks?t=3)))
 
 Restart the firewall with:
 ```shell
@@ -83,19 +83,14 @@ rm /etc/init.d/uhttpd
 
 Using `df` should now show that the 32MB disk is somewhere between 80% and 85% occupied. (We might be able to improve on this by installing `requests` from source, without pip.) 
 
-Configure your Omega to run the client at boot:
-
-```shell
-vim /etc/rc.local
-```
-Add the following lines before `exit 0`:
+Configure your Omega to run the client at boot by adding the following lines before `exit 0` in `/etc/rc.local`:
 ```shell
 # To be added to /etc/rc.local:
 sleep 1
 sh /root/printi/client/updateandrun.sh
 ```
 
-You can also use this script:
+You can use this script to do so:
 
 ```shell
 python3 - <<EOF
@@ -111,6 +106,8 @@ with open('/etc/rc.local', 'w') as file:
 
 EOF
 ```
+
+Or you can do it manually using `vim /etc/rc.local`.
 
 The printi client should now be set up!
 ```shell
